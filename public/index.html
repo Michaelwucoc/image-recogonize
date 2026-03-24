@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>摄像头实时识别 + API 备用</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>摄像头实时识别 + API 备用</h1>
+      <p class="desc">
+        实时检测使用浏览器本地模型（coco-ssd）进行画框标记；备用策略每 10 秒抓取当前帧请求一次后端代理 API。
+      </p>
+
+      <section class="controls">
+        <button id="startBtn">启动摄像头</button>
+        <button id="stopBtn" disabled>停止</button>
+        <label class="interval-wrap">
+          备用轮询间隔（秒）
+          <input id="intervalInput" type="number" min="3" max="60" value="10" />
+        </label>
+      </section>
+
+      <section class="viewer">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </section>
+
+      <section class="panel">
+        <div class="panel-item">
+          <h2>本地检测结果（画框）</h2>
+          <ul id="localResults"></ul>
+          <h2 class="sub-title">人体骨骼结果（关键点）</h2>
+          <ul id="poseResults"></ul>
+          <h2 class="sub-title">本地分类结果（更多类别）</h2>
+          <ul id="localClassifyResults"></ul>
+        </div>
+        <div class="panel-item">
+          <h2>备用 API 日志（每 N 秒）</h2>
+          <pre id="apiResults">尚未调用</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

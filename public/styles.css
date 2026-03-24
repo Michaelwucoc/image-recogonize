@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101216;
+  color: #e8ecf1;
+}
+
+.container {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px 24px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.desc {
+  margin: 0 0 16px;
+  color: #a9b3c1;
+  line-height: 1.5;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+#startBtn {
+  background: #2d85ff;
+  color: #fff;
+}
+
+#stopBtn {
+  background: #39404b;
+  color: #fff;
+}
+
+#stopBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.interval-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #c3ccda;
+}
+
+input[type="number"] {
+  width: 84px;
+  border-radius: 8px;
+  border: 1px solid #3b4350;
+  background: #181d25;
+  color: #fff;
+  padding: 8px;
+}
+
+.viewer {
+  position: relative;
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+video,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel-item {
+  background: #181d25;
+  border: 1px solid #2c3340;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 190px;
+}
+
+.panel-item h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.sub-title {
+  margin-top: 12px !important;
+}
+
+#localResults {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+#localClassifyResults {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+#poseResults {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+#apiResults {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #d6deeb;
+  max-height: 290px;
+  overflow: auto;
+  background: #11151d;
+  border: 1px solid #293040;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+@media (max-width: 820px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+}
