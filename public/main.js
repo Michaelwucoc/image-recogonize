@@ -154,19 +154,20 @@ function extractArkText(raw) {
 
 function extractJsonFromText(text) {
   if (!text || typeof text !== "string") return null;
-  const cleaned = text
-    .replace(/```json/gi, "")
-    .replace(/```/g, "")
-    .trim();
-  const start = cleaned.indexOf("{");
-  const end = cleaned.lastIndexOf("}");
-  if (start === -1 || end === -1 || end <= start) return null;
-  const candidate = cleaned.slice(start, end + 1);
+  // 优先直接解析（结构化输出返回纯 JSON）
   try {
-    return JSON.parse(candidate);
-  } catch {
-    return null;
-  }
+    return JSON.parse(text);
+  } catch {}
+
+  // 回退：剥离 markdown 代码块后解析（兼容不支持 json_schema 的模型）
+  try {
+    const cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start === -1 || end === -1 || end <= start) return null;
+    return JSON.parse(cleaned.slice(start, end + 1));
+  } catch {}
+  return null;
 }
 
 function logPersonActionFromApiText(text) {
